@@ -307,7 +307,7 @@ export const useCameraSettingsStore = defineStore("cameraSettings", {
      */
     deleteCurrentPipeline(cameraUniqueName: string = useStateStore().currentCameraUniqueName) {
       const payload = {
-        deleteCurrentPipeline: {},
+        deleteCurrentPipeline: true,
         cameraUniqueName: cameraUniqueName
       };
       useStateStore().websocket?.send(payload);
