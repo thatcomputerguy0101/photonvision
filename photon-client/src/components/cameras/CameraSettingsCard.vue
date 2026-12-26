@@ -16,7 +16,7 @@ const tempSettingsStruct = ref<CameraSettingsChangeRequest>({
 const focusMode = computed<boolean>({
   get: () => useCameraSettingsStore().isFocusMode,
   set: (v) =>
-    useCameraSettingsStore().changeCurrentPipelineIndex(
+    useCameraSettingsStore().selectPipelineByIndex(
       v ? PipelineType.FocusCamera : useCameraSettingsStore().currentCameraSettings.lastPipelineIndex || 0,
       true
     )

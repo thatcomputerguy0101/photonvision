@@ -128,7 +128,7 @@ const createNewPipeline = () => {
   const type = newPipelineType.value;
   if (type === PipelineType.DriverMode || type === PipelineType.Calibrate3d || type === PipelineType.FocusCamera)
     return;
-  useCameraSettingsStore().createNewPipeline(newPipelineName.value, type);
+  useCameraSettingsStore().createPipeline(newPipelineName.value, type);
   showPipelineCreationDialog.value = false;
 };
 const cancelPipelineCreation = () => {
@@ -289,7 +289,7 @@ const selectCamera = (cameraUniqueName: string) => {
             !useCameraSettingsStore().hasConnected
           "
           :items="pipelineNamesWrapper"
-          @update:modelValue="(args) => useCameraSettingsStore().changeCurrentPipelineIndex(args, true)"
+          @update:modelValue="(args) => useCameraSettingsStore().selectPipelineByIndex(args, true)"
         />
         <pv-input
           v-else
