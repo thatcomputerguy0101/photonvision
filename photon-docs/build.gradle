@@ -29,11 +29,17 @@ doxygen {
     // Other platforms will need to provide doxygen via their system
     // See below maven and https://doxygen.nl/download.html for provided binaries
 
-    String arch = System.getProperty("os.arch");
-    if (arch.equals("x86_64") || arch.equals("amd64")) {
-        executables {
-            doxygen {
-                executableByVersion('1.12.0')
+    executables {
+        doxygen {
+            // Note: has no effect if not on an x86_64 platform - you need to
+            // have a global install available on your PATH for the Doxygen
+            // plugin to run.
+            executableByVersion('1.12.0')
+
+            String arch = System.getProperty("os.arch");
+            if (!(arch.equals("x86_64") || arch.equals("amd64"))) {
+                // Search for a local Doxygen install
+                executableBySearchPath('doxygen')
             }
         }
     }
@@ -89,7 +95,7 @@ doxygen.sourceSets.main {
 tasks.register("zipCppDocs", Zip) {
     archiveBaseName = zipBaseNameCpp
     destinationDirectory = outputsFolder
-    dependsOn doxygen
+    dependsOn doxygenDox
     from ("$buildDir/docs/doxygen/html")
     into '/'
 }
