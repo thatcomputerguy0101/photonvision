@@ -34,7 +34,7 @@ const value = defineModel<number[]>({ required: true });
 const driverMode = computed<boolean>({
   get: () => useCameraSettingsStore().isDriverMode,
   set: (v) =>
-    useCameraSettingsStore().changeCurrentPipelineIndex(
+    useCameraSettingsStore().selectPipelineByIndex(
       v ? PipelineType.DriverMode : useCameraSettingsStore().currentCameraSettings.lastPipelineIndex || 0,
       true
     )

@@ -184,7 +184,7 @@ export const useCameraSettingsStore = defineStore("cameraSettings", {
      * @param pipelineType the type of the new pipeline. Cannot be {@link PipelineType.Calibrate3d}, {@link PipelineType.DriverMode} or {@link Pipeline.FocusCamera}.
      * @param cameraUniqueName the unique name of the camera.
      */
-    createNewPipeline(
+    createPipeline(
       newPipelineName: string,
       pipelineType: Exclude<
         PipelineType,
@@ -193,7 +193,7 @@ export const useCameraSettingsStore = defineStore("cameraSettings", {
       cameraUniqueName: string = useStateStore().currentCameraUniqueName
     ) {
       const payload = {
-        addNewPipeline: [newPipelineName, PipelineType[pipelineType]],
+        createPipeline: [newPipelineName, PipelineType[pipelineType]],
         cameraUniqueName: cameraUniqueName
       };
       useStateStore().websocket?.send(payload);
@@ -212,9 +212,9 @@ export const useCameraSettingsStore = defineStore("cameraSettings", {
     ) {
       const payload = {
         changePipelineSetting: {
-          ...settings,
-          cameraUniqueName: cameraUniqueName
-        }
+          ...settings
+        },
+        cameraUniqueName: cameraUniqueName
       };
 
       if (updateStore) {
@@ -241,7 +241,7 @@ export const useCameraSettingsStore = defineStore("cameraSettings", {
       cameraUniqueName: string = useStateStore().currentCameraUniqueName
     ) {
       const payload = {
-        changePipelineName: newName,
+        setPipelineName: newName,
         cameraUniqueName: cameraUniqueName
       };
       if (updateStore) {
@@ -260,25 +260,25 @@ export const useCameraSettingsStore = defineStore("cameraSettings", {
       cameraUniqueName: string = useStateStore().currentCameraUniqueName
     ) {
       const payload = {
-        pipelineType: PipelineType[type],
+        pipelineType: type,
         cameraUniqueName: cameraUniqueName
       };
       useStateStore().websocket?.send(payload);
     },
     /**
-     * Change the index of the pipeline of the currently selected camera.
+     * Change the selected pipeline of the currently selected camera.
      *
-     * @param index pipeline index to set.
+     * @param index the newly selected pipeline's index.
      * @param updateStore whether or not to update the store. This is useful if the input field already models the store reference.
      * @param cameraUniqueName the unique name of the camera.
      */
-    changeCurrentPipelineIndex(
+    selectPipelineByIndex(
       index: number,
       updateStore = true,
       cameraUniqueName: string = useStateStore().currentCameraUniqueName
     ) {
       const payload = {
-        currentPipeline: index,
+        selectPipeline: index,
         cameraUniqueName: cameraUniqueName
       };
       if (updateStore) {
@@ -295,7 +295,7 @@ export const useCameraSettingsStore = defineStore("cameraSettings", {
     },
     setDriverMode(isDriverMode: boolean, cameraUniqueName: string = useStateStore().currentCameraUniqueName) {
       const payload = {
-        driverMode: isDriverMode,
+        setDriverMode: isDriverMode,
         cameraUniqueName: cameraUniqueName
       };
       useStateStore().websocket?.send(payload);
@@ -307,7 +307,7 @@ export const useCameraSettingsStore = defineStore("cameraSettings", {
      */
     deleteCurrentPipeline(cameraUniqueName: string = useStateStore().currentCameraUniqueName) {
       const payload = {
-        deleteCurrentPipeline: {},
+        deleteCurrentPipeline: true,
         cameraUniqueName: cameraUniqueName
       };
       useStateStore().websocket?.send(payload);
@@ -368,7 +368,7 @@ export const useCameraSettingsStore = defineStore("cameraSettings", {
      * @param calibrationInitData initialization calibration data.
      * @param cameraUniqueName the unique name of the camera.
      */
-    startPnPCalibration(
+    startCalibration(
       calibrationInitData: {
         squareSizeMeters: number;
         markerSizeMeters: number;
@@ -383,7 +383,7 @@ export const useCameraSettingsStore = defineStore("cameraSettings", {
     ) {
       const stateCalibData = useStateStore().calibrationData;
       const payload = {
-        startPnpCalibration: {
+        startCalibration: {
           count: stateCalibData.imageCount,
           videoModeIndex: stateCalibData.videoFormatIndex,
           ...calibrationInitData
